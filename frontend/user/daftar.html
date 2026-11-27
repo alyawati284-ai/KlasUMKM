@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Classify UMKM businesses by their characteristics, manage and review business records, and explore category summaries and model evaluations based on user roles.">
+  <title>Daftar Akun | KlasUMKM</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register" data-root="../">
+<div class="register-page page-enter">
+<header class="public-nav">
+  <button class="logo-button" data-href="user/index.html" aria-label="Kembali ke beranda"><div class="logo"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 18l5-6 5 6"/></svg></span><strong>KlasUMKM</strong></div></button>
+  <nav>
+    <button data-section="beranda">Beranda</button>
+    <button data-section="kategori">Kategori UMKM</button>
+    <button data-section="cara">Cara Kerja</button>
+    <button data-section="peran">Peran</button>
+  </nav>
+  <button class="button primary" data-href="user/login.html">Login</button>
+</header>
+  <main class="register-layout">
+    <section class="register-intro">
+      <span class="eyebrow">Mulai bersama KlasUMKM</span>
+      <h1>Buat Akun KlasUMKM</h1>
+      <svg class="registration-illustration" viewBox="0 0 520 330" role="img" aria-label="Ilustrasi pengguna KlasUMKM sedang bekerja menggunakan laptop">
+          <path d="M83 276h354" stroke="#b9d6cd" stroke-width="3" stroke-linecap="round"/>
+          <rect x="53" y="53" width="414" height="222" rx="30" fill="#deeee8"/>
+          <circle cx="391" cy="102" r="33" fill="#efa92f" opacity=".85"/>
+          <path d="M390 84v36M372 102h36" stroke="#7e590d" stroke-width="7" stroke-linecap="round"/>
+          <path d="M122 212c0-51 31-90 81-90s78 42 78 90v63H122z" fill="#0d6555"/>
+          <circle cx="203" cy="96" r="43" fill="#f1bf8f"/>
+          <path d="M163 93c2-35 20-56 48-56 29 0 44 22 44 51-20-3-37-15-46-31-8 21-23 31-46 36z" fill="#173d36"/>
+          <path d="M178 98c5 6 11 9 18 9M217 106c7 0 13-3 18-9" stroke="#714e3c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M198 117c7 5 14 5 21 0" stroke="#a45f4c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M166 174c22 13 49 14 76 0" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+          <path d="M247 174l42 55M160 174l-31 58" stroke="#f1bf8f" stroke-width="20" stroke-linecap="round"/>
+          <path d="M245 201h146l-24 75H221z" fill="#fff" stroke="#9ebdb4" stroke-width="3"/>
+          <circle cx="306" cy="239" r="13" fill="#0d6555" opacity=".2"/>
+          <path d="M289 239h34" stroke="#0d6555" stroke-width="3" stroke-linecap="round"/>
+          <path d="M221 276h174" stroke="#173d36" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      <div class="why-card"><span class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><div><h3>Kenapa harus mendaftar?</h3><p>dengan akun anda bisa mengisi data UMKM melihat hasil klasifikasi, dan mengelola informasi sesuai peran anda</p></div></div>
+    </section>
+    <section class="register-form-panel">
+      <form class="card register-form" id="formRegister" novalidate>
+        <div class="card-heading"><span class="eyebrow">Daftar akun</span><h2>Lengkapi informasi diri</h2><p>silahkan isi data diri anda untuk membuat akun baru</p></div>
+        <label class="field" data-field="name"><span>Nama Lengkap</span><div class="input-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><input name="name" placeholder="Masukkan nama lengkap"></div></label>
+        <label class="field" data-field="email"><span>Email</span><div class="input-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><input type="email" name="email" placeholder="nama@email.com"></div></label>
+        <div class="form-grid">
+          <label class="field" data-field="password"><span>Password</span><div class="input-wrap password-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><input type="password" name="password" placeholder="Minimal 8 karakter"><button type="button" data-toggle-password aria-label="Tampilkan password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button></div></label>
+          <label class="field" data-field="confirmPassword"><span>Konfirmasi Password</span><div class="input-wrap password-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><input type="password" name="confirmPassword" placeholder="Ulangi password"><button type="button" data-toggle-password aria-label="Tampilkan password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button></div></label>
+        </div>
+        <label class="field"><span>Peran</span><div class="input-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0112 0M14 15a5 5 0 017 5"/></svg><select name="role"><option value="pengguna">Pengguna</option><option value="superadmin">Super Admin</option><option value="admin">Admin</option></select></div></label>
+        <div class="local-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><p><strong>Perubahan dapat disimpan.</strong> Akun dan peran yang dipilih disimpan secara lokal pada browser perangkat ini, bukan pada server.</p></div>
+        <button class="button primary" type="submit" id="btnDaftar">Daftar <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-switch">Sudah punya akun? <button type="button" data-href="user/login.html">Login di sini</button></p>
+        <button class="button secondary" type="button" data-href="user/index.html">Kembali ke Beranda</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script src="../../backend/js/shared/common.js"></script>
+<script src="../../backend/js/user/daftar.js"></script>
+</body>
+</html>

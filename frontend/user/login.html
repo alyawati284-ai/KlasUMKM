@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Classify UMKM businesses by their characteristics, manage and review business records, and explore category summaries and model evaluations based on user roles.">
+  <title>Login | KlasUMKM</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login" data-root="../">
+<div class="login-page page-enter">
+  <section class="login-brand">
+    <div class="logo"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 18l5-6 5 6"/></svg></span><strong>KlasUMKM</strong></div>
+    <div><span class="eyebrow dark">Akses sesuai peran</span><h1>Satu langkah menuju kategori usaha yang tepat</h1><p>Masuk untuk mengisi karakteristik usaha, melihat hasil klasifikasi berserta alasannya, dan membuka riwayat klasifikasimu.</p><div class="badge-row"><span class="badge cat-kuliner ">Kuliner</span><span class="badge cat-perdagangan ">Perdagangan</span><span class="badge cat-kerajinan ">Kerajinan</span><span class="badge cat-jasa ">Jasa</span><span class="badge cat-produksi ">Produksi</span></div></div>
+    <button class="back-home" data-href="user/index.html">← Kembali ke beranda</button>
+  </section>
+  <section class="login-form-wrap">
+    <form class="card login-form" id="formLogin" novalidate>
+      <span class="eyebrow">Selamat datang</span><h2>Masuk</h2><p>Gunakan akun yang sudah terdaftar</p>
+      <label class="field" data-field="email"><span>Email</span><input type="email" name="email" placeholder="nama@email.com"></label>
+      <label class="field" data-field="password"><span>Password</span><input type="password" name="password" placeholder="••••••••"></label>
+      <p class="form-switch" style="text-align:right;margin: -8px 0 16px"><button type="button" id="btnLupaPassword">Lupa password?</button></p>
+      <section id="panelResetPassword" hidden aria-label="Atur ulang password">
+        <span class="eyebrow">Pemulihan akun</span>
+        <h3 style="margin: 4px 0 12px">Atur ulang password</h3>
+        <label class="field"><span>Email terdaftar</span><input type="email" id="resetEmail" placeholder="nama@email.com" autocomplete="email"></label>
+        <label class="field"><span>Password baru</span><input type="password" id="resetPassword" placeholder="Minimal 8 karakter" autocomplete="new-password"></label>
+        <label class="field"><span>Konfirmasi password baru</span><input type="password" id="resetPasswordConfirm" placeholder="Ulangi password baru" autocomplete="new-password"></label>
+        <p class="form-alert" id="resetAlert" hidden></p>
+        <button class="button primary" type="button" id="btnResetPassword">Simpan password baru</button>
+        <p class="form-switch"><button type="button" id="btnBatalReset">Kembali ke login</button></p>
+      </section>
+      <fieldset class="role-picker login-roles"><legend>Pilih peran untuk pratinjau</legend>
+        <label class="selected"><input type="radio" name="role" value="pengguna" checked><span>Pengguna</span></label>
+        <label class=""><input type="radio" name="role" value="admin"><span>Admin</span></label>
+        <label class=""><input type="radio" name="role" value="superadmin"><span>Super Admin</span></label>
+      </fieldset>
+      <p class="form-alert" id="loginAlert" hidden></p>
+      <button class="button primary" type="submit" id="btnMasuk">Masuk sebagai Pengguna <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-switch">Belum punya akun? <button type="button" data-href="user/daftar.html">Daftar</button></p><small>peran (user) sub admin, (super admin) ditentukan sistem setelah login.</small>
+    </form>
+  </section>
+</div>
+
+<script src="../../backend/js/shared/common.js"></script>
+<script src="../../backend/js/user/login-pengguna.js"></script>
+<script src="../../backend/js/admin/login-admin.js"></script>
+<script src="../../backend/js/super-admin/login-superadmin.js"></script>
+<script src="../../backend/js/shared/halaman/login.js"></script>
+</body>
+</html>

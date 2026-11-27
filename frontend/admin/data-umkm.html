@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Classify UMKM businesses by their characteristics, manage and review business records, and explore category summaries and model evaluations based on user roles.">
+  <title>Data UMKM | KlasUMKM</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin-data" data-root="../">
+<div class="app-shell" data-role="admin">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 18l5-6 5 6"/></svg></span><strong>Panel UMKM</strong></div><button class="side-close" data-action="close-menu" aria-label="Tutup menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav>
+      <button class="active" data-href="admin/data-umkm.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h3M15 16h1"/></svg>Data UMKM</button>
+      <button class="" data-href="admin/evaluasi.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Evaluasi Model</button>
+    </nav>
+    <div class="side-role"><span>Akses aktif</span><strong>Admin</strong><p>Akses penuh pengelolaan data.</p></div>
+    <button class="logout" data-action="logout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 012 2v14a2 2 0 01-2 2h-5"/></svg>Keluar</button>
+  </aside>
+  <button class="overlay" data-action="close-menu" aria-label="Tutup menu" hidden></button>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="mobile-menu" data-action="open-menu" aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><span class="top-kicker">KlasUMKM</span><h2>Data UMKM</h2></div>
+      <div class="profile-area">
+        <button class="user-chip " data-action="toggle-profile" aria-expanded="false"><span class="avatar" data-user-initial>A</span><div><strong data-user-name>Admin</strong><small>Admin</small></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="profile-dropdown" id="profileDropdown" hidden><div><span class="avatar" data-user-initial-alt>A</span><p><strong data-user-name>Admin</strong><small>Sesi lokal · Admin</small></p></div><button data-action="logout"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 012 2v14a2 2 0 01-2 2h-5"/></svg>Keluar dari akun</button></div>
+      </div>
+    </header>
+    <main class="dashboard page-enter">
+      <div class="data-banner"><div><span class="eyebrow">Dataset lokal</span><strong id="jumlahData">0 data UMKM tersimpan</strong></div><p>Data pengajuan dari Pengguna. Admin bertugas memeriksa, memperbarui label, mengubah status, dan mengelola data.</p></div>
+      <section class="card table-card">
+        <div class="filter-bar"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cariUsaha" placeholder="Cari nama usaha..."></label><select id="filterKategori"><option value="">Semua kategori utama</option><option>Kuliner</option><option>Perdagangan</option><option>Kerajinan</option><option>Jasa</option><option>Produksi</option></select><select id="filterLabel"><option value="">Semua label</option><option>Kuliner</option><option>Perdagangan</option><option>Kerajinan</option><option>Jasa</option><option>Produksi</option></select><select id="filterStatus"><option value="">Semua status</option><option>Sudah diperiksa</option><option>Belum diperiksa</option></select></div>
+        <div class="table-scroll"><table><thead><tr><th>No.</th><th>Nama usaha</th><th>Jenis produk</th><th>Bidang usaha</th><th>Kategori utama</th><th>Tenaga kerja</th><th>Modal usaha</th><th>Kegiatan utama</th><th>Label kategori</th><th>Status pemeriksaan</th><th>Aksi</th></tr></thead><tbody id="tabelUmkm"></tbody></table><div class="empty" id="dataKosong" hidden><span class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3>Belum ada data yang cocok</h3><p>Belum ada pengajuan dari Pengguna atau data tidak sesuai filter.</p></div></div>
+        <div class="pagination"><span id="infoHalaman">Menampilkan 0 dari 0 data</span><div><button class="button secondary" data-action="sebelumnya" disabled>Sebelumnya</button><span id="nomorHalaman">1 / 1</span><button class="button secondary" data-action="berikutnya" disabled>Berikutnya</button></div></div>
+      </section>
+      <div class="modal-backdrop" id="modalUmkm" role="presentation" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><div><span class="eyebrow" id="modalEyebrow">Perbarui data</span><h2 id="modal-title">Edit Data UMKM</h2><p>Admin dapat memperbarui informasi, label kategori aktual, dan status pemeriksaan pengajuan.</p></div><button type="button" data-action="tutup-modal" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><form id="formUmkm" novalidate>
+        <div class="form-grid"><label class="field" data-field="namaUsaha"><span>Nama usaha</span><input name="namaUsaha" placeholder="Contoh: Warung Bu Sari"></label><label class="field" data-field="sumberData"><span>Sumber data</span><select name="sumberData"><option value="">Pilih sumber data</option><option>Survei lapangan</option><option>Wawancara</option><option>Data mandiri</option><option>Dokumen instansi</option><option>Pengajuan pengguna</option></select></label>
+        <label class="field" data-field="jenisProduk"><span>Jenis produk</span><input name="jenisProduk" placeholder="Contoh: Makanan ringan"></label><label class="field" data-field="bidangUsaha"><span>Bidang usaha</span><input name="bidangUsaha" placeholder="Contoh: Pangan"></label>
+        <label class="field"><span>Kategori utama</span><select name="kategoriUtama"><option>Kuliner</option><option>Perdagangan</option><option>Kerajinan</option><option>Jasa</option><option>Produksi</option></select></label><label class="field"><span>Jumlah tenaga kerja</span><input type="number" min="0" name="tenagaKerja" value="0"></label>
+        <label class="field" data-field="modalUsaha"><span>Modal usaha (Rp)</span><input type="number" min="0" name="modalUsaha" value="0"></label><label class="field" data-field="kegiatanUtama"><span>Kegiatan utama usaha</span><input name="kegiatanUtama" placeholder="Contoh: Membuat dan menjual produk"></label>
+        <label class="field"><span>Label kategori aktual</span><select name="labelKategori"><option value="">Pilih label setelah pemeriksaan</option><option>Kuliner</option><option>Perdagangan</option><option>Kerajinan</option><option>Jasa</option><option>Produksi</option></select><small class="helper">Label target dataset, tidak otomatis mengikuti kategori utama.</small></label><label class="field"><span>Status pemeriksaan</span><select name="status"><option>Belum diperiksa</option><option>Sudah diperiksa</option></select><small class="helper" id="statusHelper" hidden>Hanya Admin yang dapat mengubah status.</small></label></div>
+        <div class="modal-actions"><button class="button secondary" type="button" data-action="tutup-modal">Batal</button><button class="button primary" type="submit">Simpan</button></div></form></div></div>
+      <div class="modal-backdrop" id="modalDetail" hidden><div class="modal compact"><header><div><span class="eyebrow">Detail UMKM</span><h2 id="detailNama"></h2></div><button type="button" data-action="tutup-detail" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><dl class="detail-list" id="detailIsi"></dl><div class="modal-actions"><button class="button primary" type="button" data-action="tutup-detail">Tutup</button></div></div></div>
+    </main>
+  </div>
+</div>
+
+<script src="../../backend/js/shared/common.js"></script>
+<script src="../../backend/js/shared/halaman/data-umkm.js"></script>
+<script src="../../backend/js/admin/data-umkm.js"></script>
+</body>
+</html>

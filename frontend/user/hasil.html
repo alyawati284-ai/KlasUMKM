@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Classify UMKM businesses by their characteristics, manage and review business records, and explore category summaries and model evaluations based on user roles.">
+  <title>Hasil Klasifikasi | KlasUMKM</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="pengguna-result" data-root="../">
+<div class="app-shell" data-role="pengguna">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 18l5-6 5 6"/></svg></span><strong>KlasUMKM</strong></div><button class="side-close" data-action="close-menu" aria-label="Tutup menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav>
+      <button class="active" data-href="user/klasifikasi.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 18l5-6 5 6"/></svg>Klasifikasi</button>
+      <button class="" data-href="user/ringkasan.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Ringkasan Kategori</button>
+    </nav>
+    <div class="side-role"><span>Akses aktif</span><strong>Pengguna</strong><p>Klasifikasi dan ringkasan kategori.</p></div>
+    <button class="logout" data-action="logout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 012 2v14a2 2 0 01-2 2h-5"/></svg>Keluar</button>
+  </aside>
+  <button class="overlay" data-action="close-menu" aria-label="Tutup menu" hidden></button>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="mobile-menu" data-action="open-menu" aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><span class="top-kicker">KlasUMKM</span><h2>Hasil Klasifikasi</h2></div>
+      <div class="profile-area">
+        <button class="user-chip " data-action="toggle-profile" aria-expanded="false"><span class="avatar" data-user-initial>P</span><div><strong data-user-name>Pengguna</strong><small>Pengguna</small></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="profile-dropdown" id="profileDropdown" hidden><div><span class="avatar" data-user-initial-alt>P</span><p><strong data-user-name>Pengguna</strong><small>Sesi lokal · Pengguna</small></p></div><button data-action="logout"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 012 2v14a2 2 0 01-2 2h-5"/></svg>Keluar dari akun</button></div>
+      </div>
+    </header>
+    <main class="dashboard page-enter">
+      <!-- Diisi JS dari hasil klasifikasi. Bila belum ada hasil, halaman dibiarkan kosong (sama seperti aslinya). -->
+      <div id="hasilKlasifikasi" hidden>
+        <div class="result-hero card"><div><span class="badge  role">Hasil simulasi</span><span>Kategori yang paling sesuai</span><strong id="hasilKategori"></strong></div><div><span class="eyebrow">usaha</span><h2 id="hasilNamaUsaha"></h2><p>Kategori hasil prediksi model random forest berdasarkan karakteristik usaha yang kamu masukkan kategori ini berganti sesuai hasil klasifikasi.</p></div></div>
+        <div class="result-grid">
+          <section class="card result-detail"><div class="card-heading"><h3>Penjelasan singkat</h3><p>Sebagian besar pohon dalam model memprediksi <span id="hasilKategoriKecil"></span> berdasarkan karakteristik yang kamu masukkan, kategori dengan suara terbanyak di pilih sebagai hasil.</p></div><h4>Karakteristik yang dimasukkan</h4><dl id="hasilKarakteristik"></dl></section>
+          <section class="card score-card"><div class="card-heading"><div><h3>Suara pohon keputusan</h3><span class="badge  role">Data simulasi</span></div><p>Presentase pohon yang memilih tiap kategori. angka dibawah hanya contoh tampilan.</p></div>
+            <div class="score-row" data-kategori="Kuliner"><div><span>Kuliner</span><strong>0%</strong></div><div class="progress"><i class="cat-bg-kuliner" style="--value: 0%"></i></div></div>
+            <div class="score-row" data-kategori="Perdagangan"><div><span>Perdagangan</span><strong>0%</strong></div><div class="progress"><i class="cat-bg-perdagangan" style="--value: 0%"></i></div></div>
+            <div class="score-row" data-kategori="Kerajinan"><div><span>Kerajinan</span><strong>0%</strong></div><div class="progress"><i class="cat-bg-kerajinan" style="--value: 0%"></i></div></div>
+            <div class="score-row" data-kategori="Jasa"><div><span>Jasa</span><strong>0%</strong></div><div class="progress"><i class="cat-bg-jasa" style="--value: 0%"></i></div></div>
+            <div class="score-row" data-kategori="Produksi"><div><span>Produksi</span><strong>0%</strong></div><div class="progress"><i class="cat-bg-produksi" style="--value: 0%"></i></div></div>
+          </section>
+        </div>
+        <div class="actions"><button class="button primary" data-href="user/klasifikasi.html">Klasifikasi Lagi</button><button class="button secondary" data-href="user/ringkasan.html">Lihat Ringkasan Kategori</button></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../../backend/js/shared/common.js"></script>
+<script src="../../backend/js/user/hasil.js"></script>
+</body>
+</html>

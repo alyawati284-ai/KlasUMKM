@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Classify UMKM businesses by their characteristics, manage and review business records, and explore category summaries and model evaluations based on user roles.">
+  <title>Beranda | KlasUMKM</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="beranda" data-root="../">
+<div class="home page-enter">
+<header class="public-nav">
+  <button class="logo-button" data-href="user/index.html" aria-label="Kembali ke beranda"><div class="logo"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 18l5-6 5 6"/></svg></span><strong>KlasUMKM</strong></div></button>
+  <nav>
+    <button data-section="beranda">Beranda</button>
+    <button data-section="kategori">Kategori UMKM</button>
+    <button data-section="cara">Cara Kerja</button>
+    <button data-section="peran">Peran</button>
+  </nav>
+  <button class="button primary" data-href="user/login.html">Login</button>
+</header>
+  <main>
+    <section class="hero" id="beranda">
+      <div>
+        <h1>Kenali kategori usaha UMKM dari karakteristiknya</h1>
+        <p>Isi jenis produk, bidang usaha, jumlah tenaga kerja, modal usaha, dan kegiatan utama, sistem menentukan kategorinya berserta alasan dibalik keputusannya.</p>
+        <div class="actions"><button class="button primary" data-href="user/login.html">Mulai Klasifikasi</button><button class="button secondary" data-section="kategori">Lihat Kategori</button></div>
+      </div>
+      <div class="hero-preview card">
+        <div class="preview-top"><span>Contoh hasil klasifikasi</span></div>
+        <div class="preview-tags"></div>
+        <div class="preview-result"><span>Kategori UMKM</span><strong>Kuliner</strong></div>
+        <h4>Penjelasan singkat</h4>
+          <div class="explain-row"><b>1</b><span>jenis produk berupa makanan dan minuman</span></div>
+          <div class="explain-row"><b>2</b><span>Kegiatan utama berupa mengolah dan menjual hasil olahan</span></div>
+          <div class="explain-row"><b>3</b><span>aturan pohon keputusan mengarah ke kategori kuliner</span></div>
+      </div>
+    </section>
+    <section class="feature-grid section">
+        <article class="card feature stagger" style="--i: 0"><span class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 18l5-6 5 6"/></svg></span><h3>Klasifikasi Otomatis</h3><p>Kategori UMKM ditentukan langsung dari karakteristik usaha yang kamu isi</p></article>
+        <article class="card feature stagger" style="--i: 1"><span class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><h3>Penjelasan Hasil</h3><p>Aturan keputusan yang dipakai model ditampilkan, jadi hasilnya bisa dipahami.</p></article>
+        <article class="card feature stagger" style="--i: 2"><span class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h3M15 16h1"/></svg></span><h3>Riwayat Klasifikasi</h3><p>Lihat kembali hasil klasifikasi yang pernah kamu lakukan</p></article>
+    </section>
+    <section class="section category-section" id="kategori">
+      <div class="section-heading"><h2>Lima kategori UMKM</h2><p>klasifikasi dibatasi pada lima kategori agar pengumpulan data, pelatihan model, dan pengujian hasil lebih terarah</p></div>
+      <div class="category-grid">
+          <article class="card category-card"><span class="badge cat-kuliner ">Kuliner</span><p>Usaha makanan dan minuman.</p></article>
+          <article class="card category-card"><span class="badge cat-perdagangan ">Perdagangan</span><p>Usaha  jual beli barang.</p></article>
+          <article class="card category-card"><span class="badge cat-kerajinan ">Kerajinan</span><p>Usaha pembuatan produk kerajinan.</p></article>
+          <article class="card category-card"><span class="badge cat-jasa ">Jasa</span><p>Usaha yang menawarkan layanan.</p></article>
+          <article class="card category-card"><span class="badge cat-produksi ">Produksi</span><p>Usaha yang menghasilkan barang.</p></article>
+      </div>
+    </section>
+    <section class="work-section" id="cara">
+      <div class="section">
+        <div class="section-heading"><h2>Cara kerja</h2></div>
+        <div class="steps">
+            <article><span>1</span><h3>Isi karakteristik usaha</h3><p>Masukkan jenis produk, bidang usaha, dan kegiatan utama usaha</p></article>
+            <article><span>2</span><h3>Model Menelusuri Aturan</h3><p>Decision Tree yang dilatih dari data UMKM berlebel Memproduksi Kategori Usahamu.</p></article>
+            <article><span>3</span><h3>Terima kategori dan alasannya</h3><p>Hasil tampil bersama aturan keputusan, dan tersimpan diriwayat klasifikasi</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="peran">
+      <div class="section-heading"></div>
+      <div class="role-grid"></div>
+      <div class="cta">
+        <div><h2>Siap mengelompokkan usahamu?</h2><p>Masuk, isi karakteristik usaha, dan lihat kategorinya.</p></div>
+        <button class="button gold" data-href="user/login.html">Mulai Klasifikasi <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer><div class="logo"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 18l5-6 5 6"/></svg></span><strong>KlasUMKM</strong></div><span>Klasifikasi jenis dan kategori UMKM</span></footer>
+</div>
+
+<script src="../../backend/js/shared/common.js"></script>
+<script src="../../backend/js/user/landing.js"></script>
+</body>
+</html>
